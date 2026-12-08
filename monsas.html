@@ -8,9 +8,9 @@
     <meta property="og:title" content="Monitoring Asesmen SMKN 1 MONDOKAN">
     <meta property="og:description" content="Dashboard Proktor Monitoring & Manajemen Asesmen Sekolah SMKN 1 Mondokan.">
     <meta property="og:type" content="website">
-    <link rel="icon" type="image/png" href="/assets/aistudio/logo_5bcdaf26.png">
+    <link rel="icon" type="image/png" href="./logo.png">
     <link rel="shortcut icon" type="image/png" href="./logo.png">
-    <link rel="apple-touch-icon" href="/assets/aistudio/logo_5bcdaf26.png">
+    <link rel="apple-touch-icon" href="./logo.png">
     
     <!-- Tailwind CSS v3 CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -115,7 +115,7 @@
                 <div class="absolute inset-0 rounded-full border-[3px] border-transparent border-t-blue-400 border-r-indigo-400 spin-slow"></div>
                 <div class="absolute inset-2 rounded-full border-[2.5px] border-transparent border-b-emerald-400 border-l-cyan-400 spin-reverse"></div>
                 <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/15 flex items-center justify-center p-1.5 shadow-inner">
-                    <img src="/assets/aistudio/logo_5bcdaf26.png" onerror="if(this.src.indexOf('logo.png')===-1)this.src='./logo.png'" alt="Logo SMKN 1 Mondokan" class="w-full h-full object-contain drop-shadow">
+                    <img src="./logo.png" alt="Logo SMKN 1 Mondokan" class="w-full h-full object-contain drop-shadow">
                 </div>
             </div>
             <h2 id="loader-title" class="text-sm font-extrabold text-white tracking-tight text-center">Memproses ke Server...</h2>
@@ -447,9 +447,9 @@
             <!-- Header Banner Card -->
             <div class="bg-gradient-to-br from-slate-900 via-blue-950 to-slate-950 text-white px-8 pt-9 pb-8 text-center relative overflow-hidden">
                 <div class="absolute -top-12 -right-12 w-36 h-36 bg-blue-500/20 rounded-full blur-2xl pointer-events-none"></div>
-                <img src="/assets/aistudio/logo_5bcdaf26.png" onerror="if(this.src.indexOf('logo.png')===-1)this.src='./logo.png'" alt="" aria-hidden="true" class="absolute -right-6 -bottom-6 w-40 h-40 object-contain opacity-[0.07] pointer-events-none select-none">
+                <img src="./logo.png" alt="" aria-hidden="true" class="absolute -right-6 -bottom-6 w-40 h-40 object-contain opacity-[0.07] pointer-events-none select-none">
                 <div class="w-20 h-20 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center mx-auto mb-4 shadow-xl p-2.5 ring-4 ring-blue-500/20">
-                    <img src="/assets/aistudio/logo_5bcdaf26.png" onerror="if(this.src.indexOf('logo.png')===-1)this.src='./logo.png'" alt="Logo SMKN 1 Mondokan" class="w-full h-full object-contain drop-shadow-md">
+                    <img src="./logo.png" alt="Logo SMKN 1 Mondokan" class="w-full h-full object-contain drop-shadow-md">
                 </div>
                 <h1 class="text-xl font-extrabold tracking-tight">Portal Proktor Asesmen</h1>
                 <p class="text-xs text-blue-200/90 mt-1 font-bold tracking-wider uppercase">SMK NEGERI 1 MONDOKAN SRAGEN</p>
@@ -517,7 +517,7 @@
             <div class="h-16 flex items-center justify-between px-5 border-b border-slate-800/80 bg-gradient-to-r from-slate-950 via-blue-950/60 to-slate-950">
                 <div class="flex items-center space-x-3">
                     <div class="w-10 h-10 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center p-1.5 shadow-md flex-shrink-0">
-                        <img src="/assets/aistudio/logo_5bcdaf26.png" onerror="if(this.src.indexOf('logo.png')===-1)this.src='./logo.png'" alt="Logo SMKN 1 Mondokan" class="w-full h-full object-contain drop-shadow">
+                        <img src="./logo.png" alt="Logo SMKN 1 Mondokan" class="w-full h-full object-contain drop-shadow">
                     </div>
                     <div class="flex flex-col">
                         <span class="font-extrabold text-xs tracking-wider uppercase text-white">SMKN 1 MONDOKAN</span>
@@ -600,7 +600,7 @@
                         <i class="fas fa-bars text-lg"></i>
                     </button>
                     <div class="w-9 h-9 rounded-xl bg-slate-100 border border-slate-200/80 flex items-center justify-center p-1 shadow-2xs flex-shrink-0">
-                        <img src="/assets/aistudio/logo_5bcdaf26.png" onerror="if(this.src.indexOf('logo.png')===-1)this.src='./logo.png'" alt="Logo SMKN 1 Mondokan" class="w-full h-full object-contain">
+                        <img src="./logo.png" alt="Logo SMKN 1 Mondokan" class="w-full h-full object-contain">
                     </div>
                     <div>
                         <h2 id="header-title" class="text-sm sm:text-base font-extrabold text-slate-900 tracking-tight flex items-center">
@@ -1153,6 +1153,8 @@
         const state = {
             isLoggedIn: false,
             user: null,
+            authToken: '',
+            isHandlingAuthExpire: false,
             databases: [...DEFAULT_DATABASES],
             selectedDbId: DEFAULT_DATABASES[0].id,
             selectedDbName: DEFAULT_DATABASES[0].name,
@@ -1170,6 +1172,35 @@
         };
 
         // ========================================================================
+        // HELPER ESCAPE HTML, JS INLINE ONCLICK, & CSV (ANTI-ERROR TANDA PETIK & XSS)
+        // ========================================================================
+        function escapeHtml(val) {
+            return String(val === null || val === undefined ? '' : val)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function escapeJsSingle(val) {
+            return String(val === null || val === undefined ? '' : val)
+                .replace(/\\/g, '\\\\')
+                .replace(/'/g, "\\'")
+                .replace(/"/g, '&quot;')
+                .replace(/\r/g, '')
+                .replace(/\n/g, ' ');
+        }
+
+        function escapeCsvCell(val) {
+            let s = String(val === null || val === undefined ? '' : val);
+            if (/^[=+\-@\t\r]/.test(s)) {
+                s = "'" + s;
+            }
+            return '"' + s.replace(/"/g, '""') + '"';
+        }
+
+        // ========================================================================
         // KAMUS DAN FORMATTER TANGGAL BAHASA INDONESIA BAKU (WIB / UTC+7)
         // ========================================================================
         const HARI_INDONESIA = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
@@ -1178,23 +1209,28 @@
             'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
         ];
 
+        function getWIBParts(dateObj = new Date()) {
+            const shifted = new Date(dateObj.getTime() + (7 * 3600000));
+            return {
+                year: shifted.getUTCFullYear(),
+                month: shifted.getUTCMonth() + 1,
+                day: shifted.getUTCDate(),
+                dayOfWeek: shifted.getUTCDay(),
+                hours: shifted.getUTCHours(),
+                minutes: shifted.getUTCMinutes(),
+                seconds: shifted.getUTCSeconds()
+            };
+        }
+
         function getWIBNow() {
-            const now = new Date();
-            const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
-            return new Date(utc + (7 * 3600000));
+            return new Date();
         }
 
         function parseAnyDate(val) {
             if (!val && val !== 0) return null;
             if (val instanceof Date && !isNaN(val.getTime())) {
-                const utc = val.getTime() + (val.getTimezoneOffset() * 60000);
-                const dWIB = new Date(utc + (7 * 3600000));
-                return {
-                    year: dWIB.getFullYear(),
-                    month: dWIB.getMonth() + 1,
-                    day: dWIB.getDate(),
-                    dayOfWeek: dWIB.getDay()
-                };
+                const p = getWIBParts(val);
+                return { year: p.year, month: p.month, day: p.day, dayOfWeek: p.dayOfWeek };
             }
 
             const rawStr = String(val).trim();
@@ -1205,21 +1241,15 @@
                 if (rawStr.includes('T')) {
                     const parsed = new Date(rawStr);
                     if (!isNaN(parsed.getTime())) {
-                        const utc = parsed.getTime() + (parsed.getTimezoneOffset() * 60000);
-                        const dWIB = new Date(utc + (7 * 3600000));
-                        return {
-                            year: dWIB.getFullYear(),
-                            month: dWIB.getMonth() + 1,
-                            day: dWIB.getDate(),
-                            dayOfWeek: dWIB.getDay()
-                        };
+                        const p = getWIBParts(parsed);
+                        return { year: p.year, month: p.month, day: p.day, dayOfWeek: p.dayOfWeek };
                     }
                 }
                 const y = parseInt(isoMatch[1], 10);
                 const m = parseInt(isoMatch[2], 10);
                 const d = parseInt(isoMatch[3], 10);
-                const testD = new Date(y, m - 1, d);
-                return { year: y, month: m, day: d, dayOfWeek: testD.getDay() };
+                const testD = new Date(Date.UTC(y, m - 1, d));
+                return { year: y, month: m, day: d, dayOfWeek: testD.getUTCDay() };
             }
 
             const dmyMatch = rawStr.match(/^(\d{1,2})[-\/\.](\d{1,2})[-\/\.](\d{4})/);
@@ -1227,8 +1257,8 @@
                 const d = parseInt(dmyMatch[1], 10);
                 const m = parseInt(dmyMatch[2], 10);
                 const y = parseInt(dmyMatch[3], 10);
-                const testD = new Date(y, m - 1, d);
-                return { year: y, month: m, day: d, dayOfWeek: testD.getDay() };
+                const testD = new Date(Date.UTC(y, m - 1, d));
+                return { year: y, month: m, day: d, dayOfWeek: testD.getUTCDay() };
             }
 
             const monthMap = {
@@ -1269,20 +1299,14 @@
             }
 
             if (foundDay && foundMonth && foundYear) {
-                const testD = new Date(foundYear, foundMonth - 1, foundDay);
-                return { year: foundYear, month: foundMonth, day: foundDay, dayOfWeek: testD.getDay() };
+                const testD = new Date(Date.UTC(foundYear, foundMonth - 1, foundDay));
+                return { year: foundYear, month: foundMonth, day: foundDay, dayOfWeek: testD.getUTCDay() };
             }
 
             const fallbackParsed = new Date(rawStr);
             if (!isNaN(fallbackParsed.getTime())) {
-                const utc = fallbackParsed.getTime() + (fallbackParsed.getTimezoneOffset() * 60000);
-                const dWIB = new Date(utc + (7 * 3600000));
-                return {
-                    year: dWIB.getFullYear(),
-                    month: dWIB.getMonth() + 1,
-                    day: dWIB.getDate(),
-                    dayOfWeek: dWIB.getDay()
-                };
+                const p = getWIBParts(fallbackParsed);
+                return { year: p.year, month: p.month, day: p.day, dayOfWeek: p.dayOfWeek };
             }
 
             return null;
@@ -1329,9 +1353,10 @@
             
             function tick() {
                 const now = new Date();
-                const wibNow = getWIBNow();
-                const tanggalIndo = formatKeTanggalIndonesia(wibNow);
-                const jamWib = now.toLocaleTimeString('id-ID', { hour12: false }) + ' WIB';
+                const wib = getWIBParts(now);
+                const tanggalIndo = `${HARI_INDONESIA[wib.dayOfWeek]}, ${wib.day} ${BULAN_INDONESIA[wib.month - 1]} ${wib.year}`;
+                const pad2 = (n) => String(n).padStart(2, '0');
+                const jamWib = `${pad2(wib.hours)}.${pad2(wib.minutes)}.${pad2(wib.seconds)} WIB`;
 
                 if (clockEl) {
                     clockEl.innerText = `${tanggalIndo} · ${jamWib}`;
@@ -1458,6 +1483,28 @@
             }
         }
 
+        function forceExpireSession(msg) {
+            if (state.isHandlingAuthExpire) return;
+            state.isHandlingAuthExpire = true;
+            localStorage.removeItem('smkn1_session_v2');
+            state.isLoggedIn = false;
+            state.user = null;
+            state.authToken = '';
+            if (state.autoRefreshTimer) {
+                clearInterval(state.autoRefreshTimer);
+                state.autoRefreshTimer = null;
+            }
+            hideLoader();
+            document.getElementById('dashboard-view').classList.add('hidden');
+            document.getElementById('login-view').classList.remove('hidden');
+            showAlert(
+                'Sesi Proktor Berakhir',
+                msg || 'Sesi keamanan proktor telah berakhir. Silakan login kembali.',
+                'warning',
+                () => { state.isHandlingAuthExpire = false; }
+            );
+        }
+
         // Komunikasi Fetch Terstandar ke Google Apps Script
         async function fetchGAS(action, payload = {}, bypassLoader = false, silentError = false) {
             const gasUrl = getGasUrl();
@@ -1468,6 +1515,9 @@
 
             if (!bypassLoader) showLoader();
             const bodyPayload = Object.assign({}, payload, { action: action });
+            if (action !== 'login' && state.authToken) {
+                bodyPayload.authToken = state.authToken;
+            }
 
             const controller = new AbortController();
             const timeoutId = setTimeout(() => controller.abort(), 30000);
@@ -1483,6 +1533,11 @@
 
                 const result = await response.json();
                 if (!bypassLoader) hideLoader();
+
+                if (result.authExpired === true && action !== 'login' && action !== 'logout') {
+                    forceExpireSession(result.message);
+                    return null;
+                }
 
                 if (result.status === 'error') {
                     if (!silentError) {
@@ -1528,6 +1583,8 @@
                     if (parsed && parsed.user) {
                         state.isLoggedIn = true;
                         state.user = parsed.user;
+                        state.authToken = parsed.authToken || (parsed.user && parsed.user.authToken) || '';
+                        state.isHandlingAuthExpire = false;
                         if (parsed.selectedDbId) {
                             state.selectedDbId = parsed.selectedDbId;
                             state.selectedDbName = parsed.selectedDbName || DEFAULT_DATABASES[0].name;
@@ -1557,14 +1614,17 @@
             if (res && res.status === 'success') {
                 state.isLoggedIn = true;
                 state.user = res.data;
+                state.authToken = (res.data && res.data.authToken) ? res.data.authToken : '';
+                state.isHandlingAuthExpire = false;
 
                 const session = {
                     user: state.user,
+                    authToken: state.authToken,
                     selectedDbId: state.selectedDbId,
                     selectedDbName: state.selectedDbName
                 };
                 localStorage.setItem('smkn1_session_v2', JSON.stringify(session));
-                showToast(`Selamat datang, ${state.user.username}!`, 'success');
+                showToast(`Selamat datang, ${escapeHtml(state.user.username)}!`, 'success');
                 showDashboard();
             } else if (res) {
                 showAlert('Login Gagal', res.message || 'Periksa kembali username dan kata sandi Anda.', 'error');
@@ -1573,10 +1633,18 @@
 
         function logout() {
             showAlert('Konfirmasi Keluar', 'Apakah Anda yakin ingin mengakhiri sesi proktor?', 'info', () => {
+                const tokenToRevoke = state.authToken;
+                if (tokenToRevoke) {
+                    fetchGAS('logout', { authToken: tokenToRevoke }, true, true);
+                }
                 localStorage.removeItem('smkn1_session_v2');
                 state.isLoggedIn = false;
                 state.user = null;
-                if (state.autoRefreshTimer) clearInterval(state.autoRefreshTimer);
+                state.authToken = '';
+                if (state.autoRefreshTimer) {
+                    clearInterval(state.autoRefreshTimer);
+                    state.autoRefreshTimer = null;
+                }
 
                 document.getElementById('dashboard-view').classList.add('hidden');
                 document.getElementById('login-view').classList.remove('hidden');
@@ -1792,10 +1860,10 @@
         function isTodaySchedule(rowDateStr) {
             if (!rowDateStr) return false;
             const parsedRow = parseAnyDate(rowDateStr);
-            const wibNow = getWIBNow();
-            const todayYear = wibNow.getFullYear();
-            const todayMonth = wibNow.getMonth() + 1;
-            const todayDay = wibNow.getDate();
+            const wib = getWIBParts(new Date());
+            const todayYear = wib.year;
+            const todayMonth = wib.month;
+            const todayDay = wib.day;
 
             if (parsedRow) {
                 return (
@@ -1890,9 +1958,12 @@
             let html = '';
             schedules.forEach(j => {
                 const rId = j.rowIndex;
-                const d = j.dataRow;
+                const d = (j.dataRow || []).map(v => v === null || v === undefined ? '' : String(v));
                 const formattedDate = formatKeTanggalIndonesia(d[0]) || d[0];
                 const isToday = isTodaySchedule(d[0]);
+                const safeDate = escapeHtml(formattedDate);
+                const safeD = d.map(v => escapeHtml(v));
+                const safeMajorJs = escapeJsSingle(major);
 
                 html += `
                 <div class="bg-white rounded-3xl border ${isToday ? 'border-blue-400 ring-2 ring-blue-500/10' : 'border-slate-200'} shadow-sm overflow-hidden flex flex-col">
@@ -1904,11 +1975,11 @@
                                 ${isToday ? '<span class="text-[9px] font-extrabold uppercase bg-emerald-500 text-slate-950 px-2 py-0.5 rounded-full">JADWAL HARI INI</span>' : ''}
                             </div>
                             <div class="flex items-center gap-2">
-                                <input type="text" id="j-${rId}-0" value="${formattedDate}" class="flex-1 font-extrabold text-slate-900 bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-blue-500 outline-none">
+                                <input type="text" id="j-${rId}-0" value="${safeDate}" class="flex-1 font-extrabold text-slate-900 bg-white border border-slate-300 rounded-xl px-3.5 py-2 text-xs focus:ring-2 focus:ring-blue-500 outline-none">
                                 <input type="date" onchange="applyDatePickerToInput(this.value, 'j-${rId}-0')" class="bg-white border border-slate-300 text-slate-900 font-semibold rounded-xl px-2.5 py-1.5 text-xs cursor-pointer focus:ring-2 focus:ring-blue-500 outline-none" title="Ubah Tanggal via Kalender">
                             </div>
                         </div>
-                        <button onclick="saveJadwal('${major}', ${rId})" class="self-start sm:self-auto bg-blue-600 hover:bg-blue-500 text-white px-5 py-2.5 rounded-xl text-xs font-extrabold shadow-md shadow-blue-600/20 transition-all active:scale-95 flex items-center">
+                        <button onclick="saveJadwal('${safeMajorJs}', ${rId})" class="self-start sm:self-auto bg-blue-600 hover:bg-blue-500 text-white px-5 py-2.5 rounded-xl text-xs font-extrabold shadow-md shadow-blue-600/20 transition-all active:scale-95 flex items-center">
                             <i class="fas fa-floppy-disk mr-1.5"></i>
                             <span>Simpan Jadwal Ini</span>
                         </button>
@@ -1921,24 +1992,24 @@
                         <div class="border border-slate-200 rounded-2xl p-4 bg-slate-50/70 space-y-3">
                             <div class="flex items-center justify-between">
                                 <span class="text-xs font-extrabold text-blue-800 bg-blue-100 px-2.5 py-1 rounded-lg border border-blue-200">SESI 1</span>
-                                ${d[4] ? `<a href="${d[4]}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-blue-600 hover:text-blue-800 flex items-center"><i class="fas fa-arrow-up-right-from-square mr-1"></i> Uji Link Soal</a>` : '<span class="text-[11px] text-slate-400">Belum ada link</span>'}
+                                ${d[4] ? `<a href="${safeD[4]}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-blue-600 hover:text-blue-800 flex items-center"><i class="fas fa-arrow-up-right-from-square mr-1"></i> Uji Link Soal</a>` : '<span class="text-[11px] text-slate-400">Belum ada link</span>'}
                             </div>
                             <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
                                 <div>
                                     <label class="block text-[11px] font-bold text-slate-500 mb-1">Mulai</label>
-                                    <input type="text" id="j-${rId}-2" value="${d[2]}" placeholder="07:30" class="w-full border border-slate-300 rounded-xl p-2 text-xs text-center font-mono font-bold bg-white outline-none focus:ring-2 focus:ring-blue-500">
+                                    <input type="text" id="j-${rId}-2" value="${safeD[2] || ''}" placeholder="07:30" class="w-full border border-slate-300 rounded-xl p-2 text-xs text-center font-mono font-bold bg-white outline-none focus:ring-2 focus:ring-blue-500">
                                 </div>
                                 <div>
                                     <label class="block text-[11px] font-bold text-slate-500 mb-1">Selesai</label>
-                                    <input type="text" id="j-${rId}-3" value="${d[3]}" placeholder="09:00" class="w-full border border-slate-300 rounded-xl p-2 text-xs text-center font-mono font-bold bg-white outline-none focus:ring-2 focus:ring-blue-500">
+                                    <input type="text" id="j-${rId}-3" value="${safeD[3] || ''}" placeholder="09:00" class="w-full border border-slate-300 rounded-xl p-2 text-xs text-center font-mono font-bold bg-white outline-none focus:ring-2 focus:ring-blue-500">
                                 </div>
                                 <div class="sm:col-span-2">
                                     <label class="block text-[11px] font-bold text-slate-500 mb-1">Mata Pelajaran</label>
-                                    <input type="text" id="j-${rId}-1" value="${d[1]}" placeholder="Mata Pelajaran" class="w-full border border-slate-300 rounded-xl p-2 text-xs font-semibold bg-white outline-none focus:ring-2 focus:ring-blue-500">
+                                    <input type="text" id="j-${rId}-1" value="${safeD[1] || ''}" placeholder="Mata Pelajaran" class="w-full border border-slate-300 rounded-xl p-2 text-xs font-semibold bg-white outline-none focus:ring-2 focus:ring-blue-500">
                                 </div>
                                 <div class="sm:col-span-4">
                                     <label class="block text-[11px] font-bold text-slate-500 mb-1">Tautan Soal (URL)</label>
-                                    <input type="url" id="j-${rId}-4" value="${d[4]}" placeholder="https://..." class="w-full border border-slate-300 rounded-xl p-2 text-xs text-blue-600 bg-white font-mono outline-none focus:ring-2 focus:ring-blue-500">
+                                    <input type="url" id="j-${rId}-4" value="${safeD[4] || ''}" placeholder="https://..." class="w-full border border-slate-300 rounded-xl p-2 text-xs text-blue-600 bg-white font-mono outline-none focus:ring-2 focus:ring-blue-500">
                                 </div>
                             </div>
                         </div>
@@ -1947,24 +2018,24 @@
                         <div class="border border-slate-200 rounded-2xl p-4 bg-slate-50/70 space-y-3">
                             <div class="flex items-center justify-between">
                                 <span class="text-xs font-extrabold text-emerald-800 bg-emerald-100 px-2.5 py-1 rounded-lg border border-emerald-200">SESI 2</span>
-                                ${d[8] ? `<a href="${d[8]}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-emerald-600 hover:text-emerald-800 flex items-center"><i class="fas fa-arrow-up-right-from-square mr-1"></i> Uji Link Soal</a>` : '<span class="text-[11px] text-slate-400">Belum ada link</span>'}
+                                ${d[8] ? `<a href="${safeD[8]}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-emerald-600 hover:text-emerald-800 flex items-center"><i class="fas fa-arrow-up-right-from-square mr-1"></i> Uji Link Soal</a>` : '<span class="text-[11px] text-slate-400">Belum ada link</span>'}
                             </div>
                             <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
                                 <div>
                                     <label class="block text-[11px] font-bold text-slate-500 mb-1">Mulai</label>
-                                    <input type="text" id="j-${rId}-6" value="${d[6]}" placeholder="09:30" class="w-full border border-slate-300 rounded-xl p-2 text-xs text-center font-mono font-bold bg-white outline-none focus:ring-2 focus:ring-blue-500">
+                                    <input type="text" id="j-${rId}-6" value="${safeD[6] || ''}" placeholder="09:30" class="w-full border border-slate-300 rounded-xl p-2 text-xs text-center font-mono font-bold bg-white outline-none focus:ring-2 focus:ring-blue-500">
                                 </div>
                                 <div>
                                     <label class="block text-[11px] font-bold text-slate-500 mb-1">Selesai</label>
-                                    <input type="text" id="j-${rId}-7" value="${d[7]}" placeholder="11:00" class="w-full border border-slate-300 rounded-xl p-2 text-xs text-center font-mono font-bold bg-white outline-none focus:ring-2 focus:ring-blue-500">
+                                    <input type="text" id="j-${rId}-7" value="${safeD[7] || ''}" placeholder="11:00" class="w-full border border-slate-300 rounded-xl p-2 text-xs text-center font-mono font-bold bg-white outline-none focus:ring-2 focus:ring-blue-500">
                                 </div>
                                 <div class="sm:col-span-2">
                                     <label class="block text-[11px] font-bold text-slate-500 mb-1">Mata Pelajaran</label>
-                                    <input type="text" id="j-${rId}-5" value="${d[5]}" placeholder="Mata Pelajaran" class="w-full border border-slate-300 rounded-xl p-2 text-xs font-semibold bg-white outline-none focus:ring-2 focus:ring-blue-500">
+                                    <input type="text" id="j-${rId}-5" value="${safeD[5] || ''}" placeholder="Mata Pelajaran" class="w-full border border-slate-300 rounded-xl p-2 text-xs font-semibold bg-white outline-none focus:ring-2 focus:ring-blue-500">
                                 </div>
                                 <div class="sm:col-span-4">
                                     <label class="block text-[11px] font-bold text-slate-500 mb-1">Tautan Soal (URL)</label>
-                                    <input type="url" id="j-${rId}-8" value="${d[8]}" placeholder="https://..." class="w-full border border-slate-300 rounded-xl p-2 text-xs text-blue-600 bg-white font-mono outline-none focus:ring-2 focus:ring-blue-500">
+                                    <input type="url" id="j-${rId}-8" value="${safeD[8] || ''}" placeholder="https://..." class="w-full border border-slate-300 rounded-xl p-2 text-xs text-blue-600 bg-white font-mono outline-none focus:ring-2 focus:ring-blue-500">
                                 </div>
                             </div>
                         </div>
@@ -1973,24 +2044,24 @@
                         <div class="border border-slate-200 rounded-2xl p-4 bg-slate-50/70 space-y-3">
                             <div class="flex items-center justify-between">
                                 <span class="text-xs font-extrabold text-purple-800 bg-purple-100 px-2.5 py-1 rounded-lg border border-purple-200">SESI 3</span>
-                                ${d[12] ? `<a href="${d[12]}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-purple-600 hover:text-purple-800 flex items-center"><i class="fas fa-arrow-up-right-from-square mr-1"></i> Uji Link Soal</a>` : '<span class="text-[11px] text-slate-400">Belum ada link</span>'}
+                                ${d[12] ? `<a href="${safeD[12]}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-purple-600 hover:text-purple-800 flex items-center"><i class="fas fa-arrow-up-right-from-square mr-1"></i> Uji Link Soal</a>` : '<span class="text-[11px] text-slate-400">Belum ada link</span>'}
                             </div>
                             <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
                                 <div>
                                     <label class="block text-[11px] font-bold text-slate-500 mb-1">Mulai</label>
-                                    <input type="text" id="j-${rId}-10" value="${d[10]}" placeholder="11:30" class="w-full border border-slate-300 rounded-xl p-2 text-xs text-center font-mono font-bold bg-white outline-none focus:ring-2 focus:ring-blue-500">
+                                    <input type="text" id="j-${rId}-10" value="${safeD[10] || ''}" placeholder="11:30" class="w-full border border-slate-300 rounded-xl p-2 text-xs text-center font-mono font-bold bg-white outline-none focus:ring-2 focus:ring-blue-500">
                                 </div>
                                 <div>
                                     <label class="block text-[11px] font-bold text-slate-500 mb-1">Selesai</label>
-                                    <input type="text" id="j-${rId}-11" value="${d[11]}" placeholder="13:00" class="w-full border border-slate-300 rounded-xl p-2 text-xs text-center font-mono font-bold bg-white outline-none focus:ring-2 focus:ring-blue-500">
+                                    <input type="text" id="j-${rId}-11" value="${safeD[11] || ''}" placeholder="13:00" class="w-full border border-slate-300 rounded-xl p-2 text-xs text-center font-mono font-bold bg-white outline-none focus:ring-2 focus:ring-blue-500">
                                 </div>
                                 <div class="sm:col-span-2">
                                     <label class="block text-[11px] font-bold text-slate-500 mb-1">Mata Pelajaran</label>
-                                    <input type="text" id="j-${rId}-9" value="${d[9]}" placeholder="Mata Pelajaran" class="w-full border border-slate-300 rounded-xl p-2 text-xs font-semibold bg-white outline-none focus:ring-2 focus:ring-blue-500">
+                                    <input type="text" id="j-${rId}-9" value="${safeD[9] || ''}" placeholder="Mata Pelajaran" class="w-full border border-slate-300 rounded-xl p-2 text-xs font-semibold bg-white outline-none focus:ring-2 focus:ring-blue-500">
                                 </div>
                                 <div class="sm:col-span-4">
                                     <label class="block text-[11px] font-bold text-slate-500 mb-1">Tautan Soal (URL)</label>
-                                    <input type="url" id="j-${rId}-12" value="${d[12]}" placeholder="https://..." class="w-full border border-slate-300 rounded-xl p-2 text-xs text-blue-600 bg-white font-mono outline-none focus:ring-2 focus:ring-blue-500">
+                                    <input type="url" id="j-${rId}-12" value="${safeD[12] || ''}" placeholder="https://..." class="w-full border border-slate-300 rounded-xl p-2 text-xs text-blue-600 bg-white font-mono outline-none focus:ring-2 focus:ring-blue-500">
                                 </div>
                             </div>
                         </div>
@@ -2107,6 +2178,16 @@
 
             if (res && res.status === 'success') {
                 await clearStudentScheduleCache(state.selectedDbName);
+                // Kosongkan field sesi setelah berhasil disimpan agar bersih saat menambah jadwal berikutnya
+                [
+                    'add-j-date-picker',
+                    'add-j-1-mapel', 'add-j-1-mulai', 'add-j-1-selesai', 'add-j-1-link',
+                    'add-j-2-mapel', 'add-j-2-mulai', 'add-j-2-selesai', 'add-j-2-link',
+                    'add-j-3-mapel', 'add-j-3-mulai', 'add-j-3-selesai', 'add-j-3-link'
+                ].forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) el.value = '';
+                });
                 showToast(res.message, 'success');
                 closeAddScheduleModal();
                 renderJadwal();
@@ -2242,13 +2323,13 @@
                     </td>
                     <td class="px-4 py-2.5 text-center whitespace-nowrap">${statusBadge}</td>
                     <td class="px-4 py-2.5 text-center whitespace-nowrap">
-                        <button onclick="toggleIndividualStatus('${db.id}', ${db.status}, '${db.name}')" class="px-3.5 py-1.5 ${btnColor} rounded-xl text-xs font-extrabold shadow-xs active:scale-95 transition-all inline-flex items-center space-x-1.5">
+                        <button onclick="toggleIndividualStatus('${escapeJsSingle(db.id)}', '${escapeJsSingle(db.status)}', '${escapeJsSingle(db.name)}')" class="px-3.5 py-1.5 ${btnColor} rounded-xl text-xs font-extrabold shadow-xs active:scale-95 transition-all inline-flex items-center space-x-1.5">
                             <i class="fas ${btnIcon} text-[10px]"></i>
                             <span>${btnText}</span>
                         </button>
                     </td>
                     <td class="px-4 py-2.5 text-center whitespace-nowrap">
-                        <button onclick="quickManageJadwal('${db.id}')" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition-colors inline-flex items-center space-x-1" title="Buka jadwal kelas ini">
+                        <button onclick="quickManageJadwal('${escapeJsSingle(db.id)}')" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition-colors inline-flex items-center space-x-1" title="Buka jadwal kelas ini">
                             <i class="fas fa-calendar-days text-blue-600 text-[10px]"></i>
                             <span>Jadwal</span>
                         </button>
@@ -2381,7 +2462,21 @@
             if (input) input.value = eventTitle;
         }
 
+        function syncEventInputsToState() {
+            if (!state.allEvents || state.allEvents.length === 0) return;
+            state.allEvents.forEach(ev => {
+                const kelasEl = document.getElementById(`ev-kelas-${ev.dbId}`);
+                const namaEl = document.getElementById(`ev-nama-${ev.dbId}`);
+                const tahunEl = document.getElementById(`ev-tahun-${ev.dbId}`);
+                if (kelasEl) ev.kelas = kelasEl.value;
+                if (namaEl) ev.event = namaEl.value;
+                if (tahunEl) ev.tahun = tahunEl.value;
+            });
+        }
+
         function filterEventRows(filterKey) {
+            // Simpan nilai input yang sedang diedit ke state sebelum mengganti tab filter agar tidak hilang
+            syncEventInputsToState();
             state.eventFilter = filterKey;
             document.querySelectorAll('.event-tab-btn').forEach(b => {
                 b.classList.remove('bg-slate-900', 'text-white');
@@ -2492,28 +2587,31 @@
                         ? 'bg-indigo-50 text-indigo-700 border-indigo-200'
                         : 'bg-purple-50 text-purple-700 border-purple-200';
 
-                const safeKelas = String(ev.kelas || ev.dbName || '').replace(/"/g, '&quot;');
-                const safeEvent = String(ev.event || '').replace(/"/g, '&quot;');
-                const safeTahun = String(ev.tahun || '').replace(/"/g, '&quot;');
+                const safeKelas = escapeHtml(ev.kelas || ev.dbName || '');
+                const safeEvent = escapeHtml(ev.event || '');
+                const safeTahun = escapeHtml(ev.tahun || '');
+                const saveBtnClass = ev._dirty
+                    ? 'px-3.5 py-2 bg-amber-500 hover:bg-amber-600 active:scale-95 text-white rounded-xl shadow-sm text-xs font-extrabold transition-all inline-flex items-center space-x-1.5'
+                    : 'px-3.5 py-2 bg-blue-600 hover:bg-blue-700 active:scale-95 text-white rounded-xl shadow-xs text-xs font-extrabold transition-all inline-flex items-center space-x-1.5';
 
                 html += `
                 <tr class="hover:bg-slate-50/90 transition-colors" id="row-ev-${ev.dbId}">
                     <td class="px-4 py-3 text-center text-slate-400 font-mono text-[11px] font-bold">${idx + 1}</td>
                     <td class="px-4 py-3 whitespace-nowrap">
-                        <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-lg border ${groupBadge}">${ev.group}</span>
+                        <span class="text-[10px] font-extrabold px-2.5 py-1 rounded-lg border ${groupBadge}">${escapeHtml(ev.group)}</span>
                     </td>
-                    <td class="px-4 py-3 whitespace-nowrap font-extrabold text-slate-900 font-mono">${ev.dbName}</td>
+                    <td class="px-4 py-3 whitespace-nowrap font-extrabold text-slate-900 font-mono">${escapeHtml(ev.dbName)}</td>
                     <td class="px-4 py-3">
-                        <input type="text" id="ev-kelas-${ev.dbId}" value="${safeKelas}" oninput="markEventRowDirty('${ev.dbId}')" class="w-full bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold text-slate-800 px-3 py-2 outline-none focus:bg-white focus:ring-2 focus:ring-purple-500">
-                    </td>
-                    <td class="px-4 py-3">
-                        <input type="text" id="ev-nama-${ev.dbId}" value="${safeEvent}" oninput="markEventRowDirty('${ev.dbId}')" placeholder="Nama Event Asesmen" class="w-full bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold text-slate-900 px-3 py-2 outline-none focus:bg-white focus:ring-2 focus:ring-purple-500">
+                        <input type="text" id="ev-kelas-${ev.dbId}" value="${safeKelas}" oninput="markEventRowDirty('${escapeJsSingle(ev.dbId)}')" class="w-full bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold text-slate-800 px-3 py-2 outline-none focus:bg-white focus:ring-2 focus:ring-purple-500">
                     </td>
                     <td class="px-4 py-3">
-                        <input type="text" id="ev-tahun-${ev.dbId}" value="${safeTahun}" oninput="markEventRowDirty('${ev.dbId}')" placeholder="Tahun Pelajaran" class="w-full bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold text-slate-700 px-3 py-2 outline-none focus:bg-white focus:ring-2 focus:ring-purple-500">
+                        <input type="text" id="ev-nama-${ev.dbId}" value="${safeEvent}" oninput="markEventRowDirty('${escapeJsSingle(ev.dbId)}')" placeholder="Nama Event Asesmen" class="w-full bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold text-slate-900 px-3 py-2 outline-none focus:bg-white focus:ring-2 focus:ring-purple-500">
+                    </td>
+                    <td class="px-4 py-3">
+                        <input type="text" id="ev-tahun-${ev.dbId}" value="${safeTahun}" oninput="markEventRowDirty('${escapeJsSingle(ev.dbId)}')" placeholder="Tahun Pelajaran" class="w-full bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold text-slate-700 px-3 py-2 outline-none focus:bg-white focus:ring-2 focus:ring-purple-500">
                     </td>
                     <td class="px-4 py-3 text-center whitespace-nowrap">
-                        <button type="button" id="btn-save-ev-${ev.dbId}" onclick="saveSingleClassEvent('${ev.dbId}', ${ev.rowIndex || 2}, '${ev.dbName}')" class="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 active:scale-95 text-white rounded-xl shadow-xs text-xs font-extrabold transition-all inline-flex items-center space-x-1.5">
+                        <button type="button" id="btn-save-ev-${ev.dbId}" onclick="saveSingleClassEvent('${escapeJsSingle(ev.dbId)}', ${ev.rowIndex || 2}, '${escapeJsSingle(ev.dbName)}')" class="${saveBtnClass}">
                             <i class="fas fa-floppy-disk text-[10px]"></i>
                             <span>Simpan</span>
                         </button>
@@ -2525,6 +2623,16 @@
         }
 
         function markEventRowDirty(dbId) {
+            const found = state.allEvents.find(x => x.dbId === dbId);
+            if (found) {
+                const kelasEl = document.getElementById(`ev-kelas-${dbId}`);
+                const namaEl = document.getElementById(`ev-nama-${dbId}`);
+                const tahunEl = document.getElementById(`ev-tahun-${dbId}`);
+                if (kelasEl) found.kelas = kelasEl.value;
+                if (namaEl) found.event = namaEl.value;
+                if (tahunEl) found.tahun = tahunEl.value;
+                found._dirty = true;
+            }
             const btn = document.getElementById(`btn-save-ev-${dbId}`);
             if (btn) {
                 btn.className = "px-3.5 py-2 bg-amber-500 hover:bg-amber-600 active:scale-95 text-white rounded-xl shadow-sm text-xs font-extrabold transition-all inline-flex items-center space-x-1.5";
@@ -2553,6 +2661,7 @@
                     found.kelas = kelas;
                     found.event = event;
                     found.tahun = tahun;
+                    found._dirty = false;
                 }
                 const btn = document.getElementById(`btn-save-ev-${dbId}`);
                 if (btn) {
@@ -2676,14 +2785,18 @@
         // ====================================================================
         // 4. MODUL RESET PESERTA AKTIF
         // ====================================================================
-        async function renderReset() {
+        async function renderReset(isBackgroundRefresh = false) {
             if (!state.selectedDbId) return;
 
             document.getElementById('title-reset').innerText = `Peserta Sedang Mengerjakan (${state.selectedDbName})`;
             const searchInput = document.getElementById('search-reset');
-            if (searchInput) searchInput.value = '';
+            const prevSearchQuery = (isBackgroundRefresh && searchInput) ? searchInput.value : '';
+            if (!isBackgroundRefresh && searchInput) {
+                searchInput.value = '';
+            }
 
-            const res = await fetchGAS('getPesertaAktif', { dbId: state.selectedDbId });
+            // Saat auto-refresh latar belakang (tiap 25 detik), jangan tampilkan overlay loader pemblokir layar
+            const res = await fetchGAS('getPesertaAktif', { dbId: state.selectedDbId }, isBackgroundRefresh, isBackgroundRefresh);
             const tbody = document.getElementById('tbody-reset');
             const cards = document.getElementById('cards-reset');
             const counter = document.getElementById('reset-counter');
@@ -2714,18 +2827,24 @@
                 let cardsHtml = '';
 
                 res.data.forEach(p => {
+                    const safeUserHtml = escapeHtml(p.username);
+                    const safeNamaHtml = escapeHtml(p.nama);
+                    const safeKelasHtml = escapeHtml(p.kelas);
+                    const safeUserJs = escapeJsSingle(p.username);
+                    const safeNamaJs = escapeJsSingle(p.nama);
+
                     tableHtml += `
                     <tr class="hover:bg-slate-50 transition-colors">
-                        <td class="px-6 py-4 font-mono font-bold text-slate-900">${p.username}</td>
-                        <td class="px-6 py-4 font-bold text-slate-800">${p.nama}</td>
-                        <td class="px-6 py-4 font-semibold">${p.kelas}</td>
+                        <td class="px-6 py-4 font-mono font-bold text-slate-900">${safeUserHtml}</td>
+                        <td class="px-6 py-4 font-bold text-slate-800">${safeNamaHtml}</td>
+                        <td class="px-6 py-4 font-semibold">${safeKelasHtml}</td>
                         <td class="px-6 py-4 text-center">
                             <span class="inline-flex items-center text-[10px] font-extrabold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200">
                                 <span class="w-1.5 h-1.5 rounded-full bg-amber-500 mr-1.5 pulse-subtle"></span>Mengerjakan
                             </span>
                         </td>
                         <td class="px-6 py-4 text-center">
-                            <button onclick="resetPesertaAction('${p.username}', '${p.nama}')" class="px-3.5 py-1.5 bg-amber-500 hover:bg-amber-600 text-white rounded-xl shadow-xs text-xs font-extrabold transition-all active:scale-95 flex items-center mx-auto">
+                            <button onclick="resetPesertaAction('${safeUserJs}', '${safeNamaJs}')" class="px-3.5 py-1.5 bg-amber-500 hover:bg-amber-600 text-white rounded-xl shadow-xs text-xs font-extrabold transition-all active:scale-95 flex items-center mx-auto">
                                 <i class="fas fa-rotate-left mr-1"></i> Reset
                             </button>
                         </td>
@@ -2735,12 +2854,12 @@
                     <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex items-center justify-between gap-3">
                         <div class="min-w-0 flex-1">
                             <div class="flex items-center space-x-2">
-                                <span class="font-mono text-xs font-bold text-slate-900">${p.username}</span>
-                                <span class="text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded font-bold">${p.kelas}</span>
+                                <span class="font-mono text-xs font-bold text-slate-900">${safeUserHtml}</span>
+                                <span class="text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded font-bold">${safeKelasHtml}</span>
                             </div>
-                            <p class="text-xs font-bold text-slate-800 truncate mt-0.5">${p.nama}</p>
+                            <p class="text-xs font-bold text-slate-800 truncate mt-0.5">${safeNamaHtml}</p>
                         </div>
-                        <button onclick="resetPesertaAction('${p.username}', '${p.nama}')" class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-xs font-extrabold shadow-xs flex-shrink-0">
+                        <button onclick="resetPesertaAction('${safeUserJs}', '${safeNamaJs}')" class="px-3 py-1.5 bg-amber-500 hover:bg-amber-600 text-white rounded-xl text-xs font-extrabold shadow-xs flex-shrink-0">
                             Reset
                         </button>
                     </div>`;
@@ -2748,6 +2867,12 @@
 
                 tbody.innerHTML = tableHtml;
                 cards.innerHTML = cardsHtml;
+
+                // Pertahankan filter pencarian proktor setelah auto-refresh latar belakang
+                if (isBackgroundRefresh && prevSearchQuery && searchInput) {
+                    searchInput.value = prevSearchQuery;
+                    liveSearch('search-reset', 'tbody-reset', 'cards-reset');
+                }
             }
         }
 
@@ -2791,7 +2916,7 @@
             if (state.autoRefreshTimer) clearInterval(state.autoRefreshTimer);
             state.autoRefreshTimer = setInterval(() => {
                 if (state.isLoggedIn && state.autoRefreshEnabled && state.currentMenu === 'menu-reset' && state.selectedDbId) {
-                    renderReset();
+                    renderReset(true);
                 }
             }, 25000);
         }
@@ -2826,20 +2951,27 @@
 
                 let html = '';
                 res.data.forEach((p, idx) => {
+                    const safeUserHtml = escapeHtml(p.username);
+                    const safePassHtml = escapeHtml(p.password);
+                    const safeNamaHtml = escapeHtml(p.nama);
+                    const safeKelasHtml = escapeHtml(p.kelas);
+                    const safeUserJs = escapeJsSingle(p.username);
+                    const safePassJs = escapeJsSingle(p.password);
+
                     html += `
                     <tr class="hover:bg-slate-50 transition-colors" id="akun-row-${idx}">
                         <td class="px-6 py-3.5 text-center text-slate-400 font-mono text-[11px] font-bold">${idx + 1}</td>
-                        <td class="px-6 py-3.5 font-mono font-bold text-slate-900">${p.username}</td>
-                        <td class="px-6 py-3.5 font-mono text-slate-700 tracking-wider">${p.password}</td>
-                        <td class="px-6 py-3.5 font-bold text-slate-800">${p.nama}</td>
-                        <td class="px-6 py-3.5 text-slate-600 font-semibold">${p.kelas}</td>
+                        <td class="px-6 py-3.5 font-mono font-bold text-slate-900">${safeUserHtml}</td>
+                        <td class="px-6 py-3.5 font-mono text-slate-700 tracking-wider">${safePassHtml}</td>
+                        <td class="px-6 py-3.5 font-bold text-slate-800">${safeNamaHtml}</td>
+                        <td class="px-6 py-3.5 text-slate-600 font-semibold">${safeKelasHtml}</td>
                         <td class="px-6 py-3.5 text-center whitespace-nowrap">
                             <div class="inline-flex items-center space-x-1.5">
                                 <button onclick="openEditAkunModal(${idx})" class="px-2.5 py-1.5 bg-blue-50 hover:bg-blue-100 text-blue-700 font-bold rounded-lg text-xs transition-colors inline-flex items-center space-x-1" title="Edit Akun Peserta">
                                     <i class="fas fa-pen-to-square text-[10px]"></i>
                                     <span>Edit</span>
                                 </button>
-                                <button onclick="copyCredentials('${p.username}', '${p.password}')" class="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-lg transition-colors" title="Salin Akun">
+                                <button onclick="copyCredentials('${safeUserJs}', '${safePassJs}')" class="p-1.5 text-slate-400 hover:text-slate-700 hover:bg-slate-100 rounded-lg transition-colors" title="Salin Akun">
                                     <i class="fas fa-copy"></i>
                                 </button>
                             </div>
@@ -2926,9 +3058,28 @@
 
         function copyCredentials(user, pass) {
             const text = `Username: ${user}\nPassword: ${pass}`;
-            navigator.clipboard.writeText(text).then(() => {
-                showToast(`Akun ${user} disalin ke papan klip!`, 'info');
-            });
+            const fallbackCopy = () => {
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.style.position = 'fixed';
+                    ta.style.opacity = '0';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    showToast(`Akun ${escapeHtml(user)} disalin ke papan klip!`, 'info');
+                } catch {
+                    showToast('Gagal menyalin ke papan klip browser.', 'warning');
+                }
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    showToast(`Akun ${escapeHtml(user)} disalin ke papan klip!`, 'info');
+                }).catch(fallbackCopy);
+            } else {
+                fallbackCopy();
+            }
         }
 
         function exportAkunCSV() {
@@ -2939,7 +3090,7 @@
 
             let csv = "No,Username,Password,Nama,Kelas\n";
             state.rawAkunData.forEach((p, i) => {
-                csv += `"${i + 1}","${p.username}","${p.password}","${p.nama}","${p.kelas}"\n`;
+                csv += [escapeCsvCell(i + 1), escapeCsvCell(p.username), escapeCsvCell(p.password), escapeCsvCell(p.nama), escapeCsvCell(p.kelas)].join(',') + "\n";
             });
 
             downloadCSV(csv, `Akun_Asesmen_${state.selectedDbName}.csv`);
@@ -2967,11 +3118,11 @@
                 res.data.forEach(c => {
                     html += `
                     <tr class="hover:bg-rose-50/50 transition-colors">
-                        <td class="px-6 py-4 font-mono text-[11px] text-slate-500 whitespace-nowrap">${c.waktu}</td>
-                        <td class="px-6 py-4 font-extrabold text-slate-900">${c.nama}</td>
-                        <td class="px-6 py-4 text-slate-600 font-semibold">${c.kelas}</td>
-                        <td class="px-6 py-4 font-bold text-slate-700">${c.mapel}</td>
-                        <td class="px-6 py-4 font-extrabold text-rose-600">${c.kecurangan}</td>
+                        <td class="px-6 py-4 font-mono text-[11px] text-slate-500 whitespace-nowrap">${escapeHtml(c.waktu)}</td>
+                        <td class="px-6 py-4 font-extrabold text-slate-900">${escapeHtml(c.nama)}</td>
+                        <td class="px-6 py-4 text-slate-600 font-semibold">${escapeHtml(c.kelas)}</td>
+                        <td class="px-6 py-4 font-bold text-slate-700">${escapeHtml(c.mapel)}</td>
+                        <td class="px-6 py-4 font-extrabold text-rose-600">${escapeHtml(c.kecurangan)}</td>
                     </tr>`;
                 });
                 tbody.innerHTML = html;
@@ -2986,7 +3137,7 @@
 
             let csv = "Waktu,Nama,Kelas,Mapel,Kecurangan\n";
             state.rawCurangData.forEach(c => {
-                csv += `"${c.waktu}","${c.nama}","${c.kelas}","${c.mapel}","${c.kecurangan}"\n`;
+                csv += [escapeCsvCell(c.waktu), escapeCsvCell(c.nama), escapeCsvCell(c.kelas), escapeCsvCell(c.mapel), escapeCsvCell(c.kecurangan)].join(',') + "\n";
             });
 
             downloadCSV(csv, `Laporan_Kecurangan_${state.selectedDbName}.csv`);
